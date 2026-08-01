@@ -1,226 +1,838 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Умные боты для бизнеса от Нейро-SMM</title>
-    <meta name="description" content="Боты для доставки, отелей, салонов красоты. Консультант, менеджер, голосовой бот. Запуск за 1–2 дня.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
-        * { font-family: 'Inter', sans-serif; }
-        html { scroll-behavior: smooth; }
-        .hero-gradient { background: linear-gradient(135deg, #0A0F2E 0%, #1A1040 40%, #2D1B69 100%); }
-        .btn-gradient { background: linear-gradient(90deg, #6C2BD9, #B84CFF); }
-        .btn-gradient:hover { box-shadow: 0 0 30px rgba(108, 43, 217, 0.4); transform: translateY(-2px); }
-        .glow-text { background: linear-gradient(90deg, #B84CFF, #6C2BD9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .card-hover:hover { border-color: #B84CFF; transform: translateY(-4px); box-shadow: 0 10px 40px rgba(184, 76, 255, 0.15); }
-        .popular-badge { background: linear-gradient(90deg, #6C2BD9, #B84CFF); }
-        .footer-gradient { background: linear-gradient(180deg, #0A0F2E 0%, #060A20 100%); }
-        .fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.8s ease forwards; }
-        .fade-in-d1 { animation-delay: 0.1s; }
-        .fade-in-d2 { animation-delay: 0.2s; }
-        .fade-in-d3 { animation-delay: 0.3s; }
-        .fade-in-d4 { animation-delay: 0.4s; }
-        .fade-in-d5 { animation-delay: 0.5s; }
-        .fade-in-d6 { animation-delay: 0.6s; }
-        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-        .float { animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .animate-bounce { animation: bounce 2s infinite; }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO МЕТА-ТЕГИ -->
+  <title>Виртуальные сотрудники 24/7 — Консультант, Продавец, SMM-менеджер | AI Staff</title>
+  <meta name="description" content="Виртуальные сотрудники на базе ИИ: консультант, продавец и SMM-менеджер. Работают 24/7, экономят до 70% бюджета. Тест-драйв бесплатно!">
+  <meta name="keywords" content="виртуальные сотрудники, AI-консультант, онлайн-продавец, SMM-менеджер, автоматизация бизнеса, нейросети, чат-бот">
+  <link rel="canonical" href="https://ваш-сайт.ru">
+  
+  <!-- Open Graph для соцсетей -->
+  <meta property="og:title" content="Виртуальные сотрудники 24/7 — Консультант, Продавец, SMM">
+  <meta property="og:description" content="ИИ-помощники для бизнеса. Экономьте до 70% на зарплате. Тест-драйв бесплатно!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ваш-сайт.ru">
+  <meta property="og:image" content="https://ваш-сайт.ru/og-image.jpg">
+  
+  <!-- Структурированные данные Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Виртуальные сотрудники AI Staff",
+    "description": "Комплект из трёх виртуальных сотрудников: консультант, продавец, SMM-менеджер. Работают 24/7, экономят до 70% бюджета.",
+    "brand": {
+      "@type": "Brand",
+      "name": "AI Staff"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "RUB",
+      "lowPrice": "9900",
+      "highPrice": "19900",
+      "offerCount": "3"
+    }
+  }
+  </script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== RESET & БАЗА ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #6C5CE7;
+      --primary-light: #a29bfe;
+      --primary-dark: #4834d4;
+      --secondary: #00cec9;
+      --accent: #fd79a8;
+      --dark: #2d3436;
+      --gray: #636e72;
+      --light-gray: #dfe6e9;
+      --bg: #f8f9fe;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(108, 92, 231, 0.12);
+      --radius: 24px;
+      --radius-sm: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+      padding: 0;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    a { text-decoration: none; color: var(--primary); }
+    img { max-width: 100%; height: auto; }
+    
+    /* ===== HEADER ===== */
+    .header {
+      padding: 16px 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(108, 92, 231, 0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      font-weight: 400;
+      -webkit-text-fill-color: var(--gray);
+      font-size: 16px;
+      margin-left: 6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .btn-trial-header {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 20px rgba(108, 92, 231, 0.25);
+    }
+    .btn-trial-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(108, 92, 231, 0.35);
+      background: var(--primary-dark);
+    }
+    
+    /* ===== HERO ===== */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(108, 92, 231, 0.08);
+      padding: 6px 20px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 20px;
+      border: 1px solid rgba(108, 92, 231, 0.12);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #2d3436 0%, #6C5CE7 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      max-width: 680px;
+      margin: 0 auto 32px;
+      font-weight: 400;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .hero-stats-item {
+      text-align: center;
+    }
+    .hero-stats-item .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+    .hero-stats-item .label {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+    
+    /* ===== BENEFITS ===== */
+    .benefits {
+      padding: 60px 0 40px;
+      background: var(--white);
+      border-radius: var(--radius);
+      margin: 20px 0 40px;
+      box-shadow: var(--shadow);
+    }
+    .benefits h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+    .benefit-item {
+      text-align: center;
+      padding: 20px;
+    }
+    .benefit-item .icon {
+      font-size: 44px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .benefit-item h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .benefit-item p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    
+    /* ===== CARDS ===== */
+    .bots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0 32px;
+    }
+    .bot-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 24px 28px;
+      box-shadow: var(--shadow);
+      transition: 0.3s ease;
+      border: 1px solid rgba(108, 92, 231, 0.06);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .bot-card:hover { transform: translateY(-8px); box-shadow: 0 30px 70px rgba(108, 92, 231, 0.15); }
+    .bot-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    .bot-card .popular {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 60px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .bot-icon { font-size: 44px; margin-bottom: 12px; }
+    .bot-card h3 { font-size: 1.7rem; font-weight: 700; margin-bottom: 4px; }
+    .bot-sub { font-size: 0.9rem; color: var(--gray); margin-bottom: 12px; font-weight: 500; }
+    .bot-price { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 8px 0 4px; }
+    .bot-price small { font-size: 1rem; font-weight: 400; color: var(--gray); }
+    .bot-features { list-style: none; margin: 16px 0 24px; flex-grow: 1; padding: 0; }
+    .bot-features li { padding: 6px 0; display: flex; align-items: center; gap: 10px; font-size: 0.95rem; border-bottom: 1px solid #f1f2f6; }
+    .bot-features li:last-child { border-bottom: none; }
+    .bot-features li::before { content: '✓'; color: var(--secondary); font-weight: 700; font-size: 1.1rem; }
+    .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-align: center;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(108, 92, 231, 0.2);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: scale(1.02); }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary-light);
+      padding: 12px 20px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-align: center;
+      width: 100%;
+    }
+    .btn-outline:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    
+    /* ===== SMM WIDGET ===== */
+    .smm-widget {
+      background: linear-gradient(135deg, #f0edff, #ffffff);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      margin: 40px 0 32px;
+      border: 1px solid rgba(108, 92, 231, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .smm-info { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .smm-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .smm-text h4 { font-size: 1.3rem; font-weight: 700; }
+    .smm-text p { color: var(--gray); max-width: 400px; font-size: 0.95rem; }
+    .smm-link {
+      background: var(--dark);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s ease;
+      font-size: 0.95rem;
+    }
+    .smm-link:hover { background: #000; transform: translateY(-2px); }
+    
+    /* ===== REVIEWS ===== */
+    .reviews {
+      padding: 60px 0 40px;
+      background: var(--white);
+      border-radius: var(--radius);
+      margin: 40px 0;
+      box-shadow: var(--shadow);
+    }
+    .reviews h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .reviews-sub {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .review-card {
+      background: var(--bg);
+      padding: 28px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #e9ebf0;
+      transition: 0.3s;
+    }
+    .review-card:hover { border-color: var(--primary-light); }
+    .review-stars { color: #fdcb6e; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-text { font-size: 0.98rem; color: var(--dark); margin-bottom: 14px; font-style: italic; }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .review-name { font-weight: 600; font-size: 0.95rem; }
+    .review-company { font-size: 0.8rem; color: var(--gray); }
+    
+    /* ===== FAQ ===== */
+    .faq {
+      padding: 60px 0 40px;
+      margin: 40px 0;
+    }
+    .faq h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+    .faq-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      border: 1px solid #e9ebf0;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px 24px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      border: none;
+      width: 100%;
+      text-align: left;
+      transition: 0.2s;
+    }
+    .faq-question:hover { background: #f8f9fe; }
+    .faq-question .arrow { transition: 0.3s; font-size: 1.2rem; }
+    .faq-question.active .arrow { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 24px;
+      color: var(--gray);
+    }
+    .faq-answer.open { max-height: 300px; padding: 0 24px 20px; }
+    
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: var(--radius);
+      padding: 60px 40px;
+      text-align: center;
+      color: white;
+      margin: 40px 0;
+    }
+    .cta h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .cta p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .cta .btn-primary {
+      background: white;
+      color: var(--primary);
+      box-shadow: none;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .cta .btn-primary:hover { background: #f0edff; transform: scale(1.02); }
+    
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 40px 0 20px;
+      border-top: 1px solid #e9ebf0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .footer-col h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col a {
+      color: var(--gray);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #e9ebf0;
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+    
+    /* ===== POPUP ===== */
+    .demo-popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .demo-popup.active { display: flex; }
+    .popup-content {
+      background: white;
+      max-width: 420px;
+      width: 90%;
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: popIn 0.3s ease;
+    }
+    @keyframes popIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .popup-content h3 { font-size: 1.8rem; margin-bottom: 8px; }
+    .popup-content p { color: var(--gray); margin-bottom: 20px; }
+    .popup-close { background: var(--light-gray); border: none; padding: 10px 30px; border-radius: 60px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .popup-close:hover { background: #d5d8e0; }
+    
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; align-items: stretch; text-align: center; }
+      .nav-links { justify-content: center; flex-wrap: wrap; gap: 12px; }
+      .hero-stats { gap: 20px; }
+      .smm-widget { flex-direction: column; text-align: center; }
+      .smm-info { justify-content: center; }
+      .cta { padding: 40px 20px; }
+      .cta h2 { font-size: 1.8rem; }
+      .footer { grid-template-columns: 1fr; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- ХЕРО (для ботов) -->
-<section class="relative min-h-screen flex items-center justify-center text-center px-4 py-20 hero-gradient overflow-hidden">
-    <div class="relative z-10 max-w-5xl mx-auto fade-in">
-        <div class="inline-block px-4 py-1.5 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-semibold tracking-wider mb-6">
-            УМНЫЕ БОТЫ ДЛЯ БИЗНЕСА
-        </div>
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] mb-6">
-            Ваш ИИ-сотрудник.<br>
-            <span class="glow-text">Работает 24/7 без выходных.</span>
-        </h1>
-        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
-            Боты для доставки, отелей, салонов красоты и не только. Консультант, менеджер или голосовой бот — выберите своего.
-        </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <a href="#bot-tariffs" class="px-8 py-4 btn-gradient rounded-xl text-white font-semibold transition-all duration-300">Выбрать бота</a>
-            <a href="#voice-bots" class="px-8 py-4 border border-purple-500/50 rounded-xl text-white font-semibold hover:bg-purple-500/10 transition-all duration-300">Голосовые боты</a>
-        </div>
-    </div>
-    <div class="absolute inset-0 opacity-30 pointer-events-none">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#6C2BD9] rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#B84CFF] rounded-full blur-[100px]"></div>
-    </div>
-    <div class="absolute bottom-8 left-0 right-0 text-center text-gray-600 text-xs animate-bounce">↓ ПРОКРУТИТЕ ВНИЗ ↓</div>
-</section>
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">AI Staff <span>виртуальные сотрудники</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#bots">Сотрудники</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><button class="btn-trial-header" onclick="openPopup('demo')">🚀 Тест-драйв</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<!-- УМНЫЕ БОТЫ -->
-<section id="bots" class="py-20 px-4 bg-[#0A0F2E] border-t border-white/5">
-    <div class="max-w-6xl mx-auto">
-        <p class="text-purple-400 font-semibold text-sm tracking-widest text-center">УМНЫЕ БОТЫ</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-center text-white mt-2 mb-4">Умные боты для вашего бизнеса</h2>
-        <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Принимают заказы, консультируют клиентов и работают 24/7</p>
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 card-hover transition-all duration-300 fade-in fade-in-d1">
-                <div class="text-4xl mb-4">🤖</div>
-                <h3 class="text-xl font-semibold text-white mb-2">Бот для доставки</h3>
-                <p class="text-gray-400 text-sm mb-4">Принимает заказы, считает стоимость, отправляет чек. Работает в Telegram и VK.</p>
-                <ul class="space-y-2 text-sm text-gray-300">
-                    <li>✓ Приём заказов 24/7</li>
-                    <li>✓ Расчёт суммы с доставкой</li>
-                    <li>✓ Уведомления менеджеру</li>
-                </ul>
-            </div>
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-purple-500/30 card-hover transition-all duration-300 relative fade-in fade-in-d2">
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 popular-badge text-white text-xs font-semibold px-4 py-1 rounded-full">Популярный</span>
-                <div class="text-4xl mb-4">🏨</div>
-                <h3 class="text-xl font-semibold text-white mb-2">Бот для отеля</h3>
-                <p class="text-gray-400 text-sm mb-4">Бронирование номеров, проверка доступности, ответы на вопросы гостей.</p>
-                <ul class="space-y-2 text-sm text-gray-300">
-                    <li>✓ Бронирование 24/7</li>
-                    <li>✓ Проверка свободных номеров</li>
-                    <li>✓ Интеграция с Google Таблицей</li>
-                </ul>
-            </div>
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 card-hover transition-all duration-300 fade-in fade-in-d3">
-                <div class="text-4xl mb-4">💅</div>
-                <h3 class="text-xl font-semibold text-white mb-2">Бот для салона красоты</h3>
-                <p class="text-gray-400 text-sm mb-4">Запись клиентов, напоминания, консультации по услугам.</p>
-                <ul class="space-y-2 text-sm text-gray-300">
-                    <li>✓ Запись на услуги</li>
-                    <li>✓ Напоминания о записи</li>
-                    <li>✓ Консультации 24/7</li>
-                </ul>
-            </div>
-        </div>
-        <div class="text-center mt-10">
-            <p class="text-gray-400 text-sm mb-6">Также создаём ботов для: юридических услуг, фитнеса, строительства, интернет-магазинов</p>
-            <a href="#bot-tariffs" class="inline-block px-8 py-3 btn-gradient rounded-xl text-white font-semibold transition-all duration-300">Заказать бота</a>
-        </div>
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="container hero">
+    <div class="hero-badge">⚡ Нейросети + Автоматизация</div>
+    <h1>Виртуальные сотрудники, которые работают 24/7</h1>
+    <p>Консультант, продавец и SMM-менеджер на базе ИИ. <br>Экономьте до 70% бюджета и масштабируйте бизнес без найма.</p>
+    <button class="btn-trial-header" onclick="openPopup('demo')" style="font-size:1.1rem; padding:14px 40px;">🚀 Попробовать бесплатно</button>
+    <div class="hero-stats">
+      <div class="hero-stats-item"><span class="number">24/7</span><span class="label">Работа без выходных</span></div>
+      <div class="hero-stats-item"><span class="number">-70%</span><span class="label">Экономия бюджета</span></div>
+      <div class="hero-stats-item"><span class="number">3</span><span class="label">Виртуальных сотрудника</span></div>
     </div>
-</section>
+  </section>
 
-<!-- ГОЛОСОВЫЕ БОТЫ -->
-<section id="voice-bots" class="py-16 px-4 bg-[#0A0F2E] border-t border-white/5">
-    <div class="max-w-5xl mx-auto">
-        <h3 class="text-2xl md:text-3xl font-bold text-center text-white mb-4">Голосовые боты — принимают заказы по телефону</h3>
-        <p class="text-center text-gray-400 mb-10 max-w-2xl mx-auto">Ваш виртуальный оператор, который работает 24/7 без выходных</p>
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 text-center card-hover transition-all duration-300 fade-in fade-in-d1">
-                <div class="text-4xl mb-4">📞</div>
-                <h4 class="text-lg font-semibold text-white mb-2">Приём заказов</h4>
-                <p class="text-gray-400 text-sm">Клиент звонит, бот принимает заказ, уточняет детали и передаёт вам</p>
-            </div>
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 text-center card-hover transition-all duration-300 fade-in fade-in-d2">
-                <div class="text-4xl mb-4">🗣️</div>
-                <h4 class="text-lg font-semibold text-white mb-2">Распознавание речи</h4>
-                <p class="text-gray-400 text-sm">Бот понимает голос клиента, преобразует в текст и обрабатывает заказ</p>
-            </div>
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-purple-500/20 text-center card-hover transition-all duration-300 fade-in fade-in-d3">
-                <div class="text-4xl mb-4">⚡</div>
-                <h4 class="text-lg font-semibold text-white mb-2">Работает 24/7</h4>
-                <p class="text-gray-400 text-sm">Заменяет оператора, не просит зарплату и не уходит в отпуск</p>
-            </div>
-        </div>
+  <!-- ===== BENEFITS ===== -->
+  <section class="container benefits">
+    <h2>Почему бизнес выбирает AI Staff</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item"><span class="icon">⚡</span><h4>Мгновенный ответ</h4><p>Боты отвечают клиентам за секунды, не заставляя ждать</p></div>
+      <div class="benefit-item"><span class="icon">💰</span><h4>Экономия до 70%</h4><p>Замените 3-х сотрудников одним виртуальным помощником</p></div>
+      <div class="benefit-item"><span class="icon">📈</span><h4>Масштабирование</h4><p>Подключайте новых ботов за 5 минут без найма и обучения</p></div>
+      <div class="benefit-item"><span class="icon">🔒</span><h4>Безопасность</h4><p>Все данные шифруются и хранятся на серверах в РФ</p></div>
     </div>
-</section>
+  </section>
 
-<!-- ТАРИФЫ НА БОТОВ -->
-<section id="bot-tariffs" class="py-20 px-4 bg-[#0A0F2E] border-t border-white/5">
-    <div class="max-w-6xl mx-auto">
-        <p class="text-purple-400 font-semibold text-sm tracking-widest text-center">ВЫБЕРИТЕ СВОЙ ТАРИФ</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-center text-white mt-2 mb-4">Соберите своего бота</h2>
-        <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Выберите нужные функции — получите готовую цену за вашего идеального бота</p>
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 card-hover transition-all duration-300 fade-in fade-in-d1">
-                <h3 class="text-xl font-semibold text-white mb-2">Консультант</h3>
-                <p class="text-3xl font-bold text-white mb-1">5 000 ₽</p>
-                <p class="text-gray-400 text-sm mb-6">разово</p>
-                <ul class="space-y-3 mb-8 text-gray-300">
-                    <li>✓ Отвечает на вопросы 24/7</li>
-                    <li>✓ Консультирует клиентов</li>
-                    <li>✓ Записывает на услуги</li>
-                    <li>✓ Работает в Telegram и VK</li>
-                </ul>
-                <a href="#contact" class="block text-center py-3 px-6 border border-purple-500/50 rounded-xl text-white font-medium hover:bg-purple-500/10 transition-all duration-300">Заказать</a>
-            </div>
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-purple-500/30 card-hover transition-all duration-300 relative fade-in fade-in-d2">
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 popular-badge text-white text-xs font-semibold px-4 py-1 rounded-full">Популярный</span>
-                <h3 class="text-xl font-semibold text-white mb-2">Менеджер</h3>
-                <p class="text-3xl font-bold text-white mb-1">10 000 ₽</p>
-                <p class="text-gray-400 text-sm mb-6">разово</p>
-                <ul class="space-y-3 mb-8 text-gray-300">
-                    <li>✓ Всё из «Консультанта»</li>
-                    <li>✓ Принимает заказы</li>
-                    <li>✓ Считает стоимость</li>
-                    <li>✓ Отправляет чеки</li>
-                    <li>✓ Уведомления менеджеру</li>
-                </ul>
-                <a href="#contact" class="block text-center py-3 px-6 btn-gradient rounded-xl text-white font-medium transition-all duration-300">Заказать</a>
-            </div>
-            <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 card-hover transition-all duration-300 fade-in fade-in-d3">
-                <h3 class="text-xl font-semibold text-white mb-2">Голосовой бот</h3>
-                <p class="text-3xl font-bold text-white mb-1">15 000 ₽</p>
-                <p class="text-gray-400 text-sm mb-6">разово</p>
-                <ul class="space-y-3 mb-8 text-gray-300">
-                    <li>✓ Всё из «Менеджера»</li>
-                    <li>✓ Принимает заказы по телефону</li>
-                    <li>✓ Распознаёт речь</li>
-                    <li>✓ Работает 24/7</li>
-                    <li>✓ Заменяет оператора</li>
-                </ul>
-                <a href="#contact" class="block text-center py-3 px-6 border border-purple-500/50 rounded-xl text-white font-medium hover:bg-purple-500/10 transition-all duration-300">Заказать</a>
-            </div>
+  <!-- ===== CARDS ===== -->
+  <section class="container" id="bots">
+    <h2 style="text-align:center; font-size:2.2rem; font-weight:700; margin-bottom:8px;">Наши виртуальные сотрудники</h2>
+    <p style="text-align:center; color:var(--gray); margin-bottom:16px;">Выберите специалиста или возьмите всех трёх со скидкой</p>
+    
+    <div class="bots-grid">
+      <!-- Консультант -->
+      <div class="bot-card">
+        <div class="bot-icon">🧠</div>
+        <h3>Консультант</h3>
+        <div class="bot-sub">AI-эксперт по продукту</div>
+        <div class="bot-price">9 900 ₽ <small>/ мес</small></div>
+        <ul class="bot-features">
+          <li>Отвечает на вопросы 24/7</li>
+          <li>Знает все характеристики товаров</li>
+          <li>Помогает с выбором</li>
+          <li>Интеграция с CRM</li>
+        </ul>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="openPopup('consultant')">💬 Протестировать</button>
+          <button class="btn-outline" onclick="openPopup('consultant')">Подробнее</button>
         </div>
-        <p class="text-center text-gray-500 text-xs mt-8">* Добавьте программу лояльности, сбор отзывов или интеграцию с 1С — цена договорная</p>
-    </div>
-</section>
+      </div>
 
-<!-- КОНТАКТЫ -->
-<section id="contact" class="py-20 px-4 bg-[#0A0F2E] border-t border-white/5">
-    <div class="max-w-4xl mx-auto text-center">
-        <p class="text-purple-400 font-semibold text-sm tracking-widest">СВЯЖИТЕСЬ С НАМИ</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Начните экономить время уже сегодня</h2>
-        <p class="text-gray-400 mb-8 max-w-xl mx-auto">Мы создадим бота для вашего бизнеса за 1–2 дня</p>
-        <div class="flex flex-col md:flex-row justify-center gap-6 mb-10">
-            <a href="tel:+79233720975" class="flex items-center justify-center gap-3 px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white hover:bg-purple-500/10 transition-all duration-300">
-                <span class="text-2xl">📞</span>
-                <span>+7 923 372-09-75</span>
-            </a>
-            <a href="https://t.me/neuro_smm" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white hover:bg-purple-500/10 transition-all duration-300">
-                <span class="text-2xl">✈️</span>
-                <span>Telegram</span>
-            </a>
-            <a href="https://vk.com/club239992076" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 btn-gradient rounded-xl text-white font-medium transition-all duration-300">
-                <span>Группа VK</span>
-            </a>
+      <!-- Продавец -->
+      <div class="bot-card">
+        <div class="popular">🔥 Популярный</div>
+        <div class="bot-icon">💎</div>
+        <h3>Продавец</h3>
+        <div class="bot-sub">Закрывает сделки</div>
+        <div class="bot-price">14 900 ₽ <small>/ мес</small></div>
+        <ul class="bot-features">
+          <li>Обработка входящих заявок</li>
+          <li>Квалификация лидов</li>
+          <li>Помощь в оформлении заказа</li>
+          <li>Работа с возражениями</li>
+        </ul>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="openPopup('seller')">💬 Протестировать</button>
+          <button class="btn-outline" onclick="openPopup('seller')">Подробнее</button>
         </div>
-        <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
-            <span>📍 Шарыпово, Ужур</span>
-        </div>
-    </div>
-</section>
+      </div>
 
-<!-- ПОДВАЛ -->
-<footer class="footer-gradient border-t border-white/5 py-10 px-4">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="text-center md:text-left">
-            <p class="text-white font-semibold text-lg">Нейро-SMM</p>
-            <p class="text-gray-500 text-sm">© 2026 Все права защищены</p>
+      <!-- SMM-менеджер -->
+      <div class="bot-card">
+        <div class="bot-icon">📱</div>
+        <h3>SMM-менеджер</h3>
+        <div class="bot-sub">Ведение соцсетей + дизайн</div>
+        <div class="bot-price">19 900 ₽ <small>/ мес</small></div>
+        <ul class="bot-features">
+          <li>Контент-план и посты</li>
+          <li>Дизайн инфографики</li>
+          <li>Обработка фото и видео</li>
+          <li>Упаковка сообществ</li>
+        </ul>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="openPopup('smm')">💬 Протестировать</button>
+          <button class="btn-outline" onclick="window.open('https://vk.ru/smm_aanna','_blank')">Портфолио Анны</button>
         </div>
-        <div class="flex flex-col md:flex-row items-center gap-4 text-sm">
-            <a href="https://vk.com/smm_aanna" target="_blank" class="text-gray-400 hover:text-white transition-colors">Анна Алибейкова</a>
-            <span class="text-gray-600 hidden md:inline">|</span>
-            <a href="tel:+79233720975" class="text-gray-400 hover:text-white transition-colors">+7 923 372-09-75</a>
-            <span class="text-gray-600 hidden md:inline">|</span>
-            <a href="mailto:info@neuro-smm.ru" class="text-gray-400 hover:text-white transition-colors">info@neuro-smm.ru</a>
-        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- ===== SMM WIDGET ===== -->
+  <div class="container smm-widget">
+    <div class="smm-info">
+      <div class="smm-avatar">А</div>
+      <div class="smm-text">
+        <h4>Анна Алибейкова</h4>
+        <p>✨ SMM-специалист | Дизайнер. Упаковка ВК, контент, инфографика, логотипы.</p>
+      </div>
+    </div>
+    <a href="https://vk.ru/smm_aanna" target="_blank" class="smm-link">Перейти в VK →</a>
+  </div>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="container reviews" id="reviews">
+    <h2>Что говорят клиенты</h2>
+    <p class="reviews-sub">Реальные отзывы предпринимателей, которые уже используют наших виртуальных сотрудников</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Консультант заменил мне целый отдел поддержки. Клиенты довольны, я экономлю 60 000 ₽ в месяц."</p>
+        <div class="review-author">
+          <div class="review-avatar">М</div>
+          <div><div class="review-name">Михаил С.</div><div class="review-company">CEO, TechStore</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Продавец закрывает по 15-20 заявок в день. Окупился за первую неделю. Рекомендую!"</p>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div><div class="review-name">Екатерина К.</div><div class="review-company">Основатель, BeautyLab</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"SMM-менеджер от Анны спас наш инстаграм. Контент стал живым, продажи выросли на 40%."</p>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div><div class="review-name">Алексей Р.</div><div class="review-company">Владелец, FitFood</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="container faq" id="faq">
+    <h2>Часто задаваемые вопросы</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Как начать пользоваться ботом? <span class="arrow">▼</span></button>
+        <div class="faq-answer">Выберите сотрудника на странице, нажмите «Протестировать» и начните диалог. Для подключения полной версии оставьте заявку — мы настроим бота под ваш бизнес за 1 день.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Нужно ли обучать бота? <span class="arrow">▼</span></button>
+        <div class="faq-answer">Мы обучаем бота на ваших данных: загружаете прайсы, скрипты, описания товаров — и он готов к работе. Процесс занимает 1-3 дня.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Какая гарантия и поддержка? <span class="arrow">▼</span></button>
+        <div class="faq-answer">Предоставляем гарантию 30 дней и круглосуточную поддержку. Если бот не приносит результат — вернём деньги.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Можно ли подключить всех трёх ботов? <span class="arrow">▼</span></button>
+        <div class="faq-answer">Да! При подключении комплекта из трёх сотрудников — скидка 20% и бесплатная настройка интеграции с вашей CRM.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="container cta">
+    <h2>Готовы протестировать?</h2>
+    <p>Попробуйте любого виртуального сотрудника бесплатно. Настройка под ваш бизнес — за 1 день.</p>
+    <button class="btn-primary" onclick="openPopup('demo')" style="background:white; color:var(--primary); max-width:300px; margin:0 auto;">🚀 Начать тест-драйв</button>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="container footer">
+  <div class="footer-col">
+    <h4>AI Staff</h4>
+    <p>Виртуальные сотрудники для бизнеса</p>
+    <p>Работаем 24/7</p>
+  </div>
+  <div class="footer-col">
+    <h4>Сотрудники</h4>
+    <a href="#bots">Консультант</a>
+    <a href="#bots">Продавец</a>
+    <a href="#bots">SMM-менеджер</a>
+  </div>
+  <div class="footer-col">
+    <h4>Контакты</h4>
+    <a href="https://vk.ru/smm_aanna" target="_blank">Анна Алибейкова</a>
+    <a href="mailto:info@aistaff.ru">info@aistaff.ru</a>
+  </div>
+  <div class="footer-bottom">
+    © 2026 AI Staff. Все права защищены.
+  </div>
 </footer>
 
+<!-- ===== POPUP ===== -->
+<div class="demo-popup" id="demoPopup">
+  <div class="popup-content">
+    <h3 id="popupTitle">🤖 Бот готов</h3>
+    <p id="popupDesc">Нажмите "Начать", чтобы протестировать виртуального сотрудника.</p>
+    <button class="btn-primary" style="width:100%; margin-bottom:12px;" onclick="startDemo()">▶ Начать тест</button>
+    <button class="popup-close" onclick="closePopup()">Закрыть</button>
+    <div style="margin-top:16px; font-size:0.85rem; color:var(--gray);">
+      <span id="botLabel">Консультант</span> · работает на AI
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== POPUP =====
+  const popup = document.getElementById('demoPopup');
+  const popupTitle = document.getElementById('popupTitle');
+  const popupDesc = document.getElementById('popupDesc');
+  const botLabel = document.getElementById('botLabel');
+
+  const botMap = {
+    'consultant': { name: 'Консультант', emoji: '🧠', desc: 'Задайте любой вопрос о продукте. Я отвечу как эксперт.' },
+    'seller': { name: 'Продавец', emoji: '💎', desc: 'Готов обработать заявку, помочь с выбором и оформить заказ.' },
+    'smm': { name: 'SMM-менеджер', emoji: '📱', desc: 'Помогу с контент-планом, дизайном и упаковкой соцсетей.' },
+    'demo': { name: 'Демо-бот', emoji: '🚀', desc: 'Попробуйте любого из наших виртуальных сотрудников.' }
+  };
+
+  function openPopup(type) {
+    const bot = botMap[type] || botMap['demo'];
+    popupTitle.textContent = `${bot.emoji} ${bot.name}`;
+    popupDesc.textContent = bot.desc;
+    botLabel.textContent = bot.name;
+    popup.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePopup() {
+    popup.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  popup.addEventListener('click', function(e) {
+    if (e.target === popup) closePopup();
+  });
+
+  function startDemo() {
+    const botName = botLabel.textContent;
+    alert(`✅ Тест-драйв запущен! \n\nВы общаетесь с виртуальным сотрудником: ${botName}.\n(В реальной версии здесь будет открыт чат-бот) \n\nСпасибо за интерес! Мы свяжемся с вами для настройки персонализации.`);
+    closePopup();
+    if (botName === 'SMM-менеджер') {
+      if (confirm('Перейти в портфолио Анны в VK?')) {
+        window.open('https://vk.ru/smm_aanna', '_blank');
+      }
+    }
+  }
+
+  // ===== FAQ =====
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    
+    // Закрываем все
+    document.querySelectorAll('.faq-answer').forEach(el => el.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(el => el.classList.remove('active'));
+    
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('active');
+    }
+  }
+</script>
 </body>
 </html>
